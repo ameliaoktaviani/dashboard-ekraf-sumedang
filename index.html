@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="id">
 <head>
@@ -8,13 +7,31 @@
 
 <style>
 :root {
-  --g: #12665e;
-  --dark: #123f3b;
-  --ink: #183331;
-  --muted: #536762;
-  --line: #dce6e3;
-  --bg: #f3f7f6;
-  --accent: #a45b00;
+  /* WARNA UTAMA DASHBOARD */
+  --g: #3F806B;
+  --dark: #243F3A;
+  --ink: #253247;
+  --muted: #738092;
+  --line: #E2E8F0;
+  --bg: #F5F7FA;
+  --accent: #C58A43;
+
+  /* WARNA IDENTITAS GRAFIK */
+  --usaha: #3F806B;
+  --usaha-light: #A9CFC1;
+
+  --hki: #8572B5;
+  --hki-light: #C4B8DF;
+
+  --pendapatan: #C58A43;
+  --pendapatan-light: #E8C99E;
+
+  --pasar: #5683B5;
+  --pasar-light: #B5CCE3;
+
+  /* WARNA NETRAL */
+  --neutral: #A8B1BD;
+  --track: #EDF1F5;
 }
 
 * {
@@ -28,6 +45,7 @@ body {
   font: 14px/1.5 Arial, sans-serif;
 }
 
+/* HEADER */
 header {
   background: var(--dark);
   color: white;
@@ -35,9 +53,10 @@ header {
 }
 
 header small {
-  color: #e0efec;
+  color: #D5E3DE;
 }
 
+/* NAVIGASI */
 nav {
   display: flex;
   gap: 8px;
@@ -54,10 +73,12 @@ button {
   background: white;
   cursor: pointer;
   color: var(--ink);
+  transition: .2s;
 }
 
 button:hover {
   border-color: var(--g);
+  color: var(--g);
 }
 
 button.active,
@@ -67,6 +88,12 @@ button.primary {
   border-color: var(--g);
 }
 
+button.active:hover,
+button.primary:hover {
+  background: #326B59;
+}
+
+/* MAIN */
 main {
   max-width: 1150px;
   margin: 22px auto;
@@ -81,6 +108,7 @@ main {
   display: block;
 }
 
+/* INTRO */
 .intro {
   display: flex;
   justify-content: space-between;
@@ -104,14 +132,16 @@ small,
   color: var(--muted);
 }
 
+/* PILL */
 .pill {
-  background: #dff2ef;
-  color: #10564f;
+  background: #E8F1ED;
+  color: #3F806B;
   padding: 5px 10px;
   border-radius: 20px;
   font-size: 11px;
 }
 
+/* CARDS */
 .cards {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -139,6 +169,7 @@ small,
   margin: 4px 0;
 }
 
+/* GRID PANEL */
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -146,6 +177,7 @@ small,
   margin: 13px 0;
 }
 
+/* GRAFIK BATANG */
 .bar {
   display: grid;
   grid-template-columns: minmax(100px, 150px) 1fr 55px;
@@ -157,23 +189,27 @@ small,
 
 .track {
   height: 11px;
-  background: #e4ebe8;
+  background: var(--track);
   border-radius: 20px;
   overflow: hidden;
 }
 
 .fill {
   height: 100%;
-  background: #12665e;
+  background: var(--g);
   border-radius: 20px;
   transition: width .2s;
 }
 
+/* DONUT HKI */
 .donut {
   width: 112px;
   height: 112px;
   border-radius: 50%;
-  background: conic-gradient(var(--g) 0 98.3%, #d18a19 98.3%);
+  background: conic-gradient(
+    var(--hki) 0 50%,
+    var(--hki-light) 50% 100%
+  );
   position: relative;
   flex: none;
 }
@@ -198,6 +234,7 @@ small,
   color: var(--muted);
 }
 
+/* FILTER */
 .filters {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -222,6 +259,7 @@ small,
   color: var(--ink);
 }
 
+/* TABEL */
 .tablewrap {
   overflow: auto;
   -webkit-overflow-scrolling: touch;
@@ -241,22 +279,26 @@ th {
 }
 
 th {
-  background: #edf3f1;
+  background: #E9EFF3;
+  color: #253247;
 }
 
+/* NOTICE */
 .notice {
-  background: #fff6df;
+  background: #FFF5E6;
   padding: 10px;
   border-radius: 8px;
   margin-top: 10px;
   font-size: 11px;
-  color: #604500;
+  color: #805B2C;
 }
 
+/* STATUS */
 .status {
   padding: 10px;
   border-radius: 8px;
-  background: #eaf4f1;
+  background: #E8F1ED;
+  color: #3F6658;
   margin: 12px 0;
   font-size: 12px;
   display: flex;
@@ -265,14 +307,15 @@ th {
 }
 
 .status.error {
-  background: #fff0ed;
-  color: #8b3024;
+  background: #FCECEA;
+  color: #943F35;
 }
 
+/* LOADING */
 .spinner {
   width: 15px;
   height: 15px;
-  border: 2px solid #b9d7d1;
+  border: 2px solid #C7DCD3;
   border-top-color: var(--g);
   border-radius: 50%;
   animation: spin .8s linear infinite;
@@ -280,14 +323,17 @@ th {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
+/* MOBILE FRAME */
 .mobile {
   max-width: 410px;
   margin: 0 auto;
-  background: #e8efed;
-  border: 5px solid #29423e;
+  background: #E5EBF0;
+  border: 5px solid #344653;
   border-radius: 25px;
   padding: 10px;
 }
@@ -331,6 +377,7 @@ th {
   font-size: 10px;
 }
 
+/* FOOTER */
 .foot {
   text-align: center;
   color: var(--muted);
@@ -340,6 +387,7 @@ th {
 
 /* RESPONSIVE MOBILE */
 @media(max-width:750px) {
+
   main {
     padding: 0 10px;
     margin: 14px auto;
@@ -758,6 +806,7 @@ const fields = {
   lingkup_pemasaran: "Lingkup pemasaran"
 };
 
+/* MEMBACA CSV */
 function parseCSV(text) {
   const lines = [];
   let row = [];
@@ -807,6 +856,7 @@ function parseCSV(text) {
     });
 }
 
+/* MENGHITUNG DATA */
 function countBy(rows, field) {
   const result = {};
 
@@ -826,6 +876,7 @@ function fmt(n) {
   return Number(n).toLocaleString("id-ID");
 }
 
+/* MENGAMANKAN TEKS HTML */
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, ch => ({
     "&": "&amp;",
@@ -836,22 +887,29 @@ function escapeHTML(value) {
   }[ch]));
 }
 
-function barHTML(data, total) {
+/* GRAFIK BATANG DENGAN WARNA BERBEDA */
+function barHTML(data, total, color) {
   return Object.entries(data)
     .sort((a, b) => b[1] - a[1])
     .map(([name, n]) => `
       <div class="bar">
         <span>${escapeHTML(name)}</span>
+
         <div class="track">
-          <div class="fill" style="width:${pct(n,total)}%"></div>
+          <div class="fill"
+               style="width:${pct(n,total)}%;background:${color}">
+          </div>
         </div>
+
         <b>${pct(n,total).toFixed(1).replace(".", ",")}%</b>
       </div>
+
       <small>${fmt(n)} data</small>
     `)
     .join("");
 }
 
+/* MENGISI FILTER */
 function setSelect(id, data) {
   const el = document.getElementById(id);
   if (!el) return;
@@ -866,6 +924,7 @@ function setSelect(id, data) {
     .join("");
 }
 
+/* STATUS PEMUATAN DATA */
 function setStatus(message, error = false, loading = false) {
   const el = document.getElementById("status");
 
@@ -881,6 +940,7 @@ function setStatus(message, error = false, loading = false) {
   }
 }
 
+/* MENAMPILKAN DASHBOARD */
 function fillDashboard(rows) {
   const total = rows.length;
 
@@ -893,50 +953,91 @@ function fillDashboard(rows) {
   const noHki = hki["Tidak"] || 0;
   const lokal = pasar["Dalam Kabupaten"] || 0;
 
+  /* TOTAL DATA */
   document.getElementById("totalA").textContent = fmt(total);
 
+  /* STATUS USAHA */
   document.getElementById("usahaA").textContent =
     pct(noUsaha, total).toFixed(1).replace(".", ",") + "%";
 
   document.getElementById("usahaDetailA").textContent =
     fmt(noUsaha) + " pelaku";
 
+  /* HKI */
   document.getElementById("hkiA").textContent =
     pct(noHki, total).toFixed(1).replace(".", ",") + "%";
 
   document.getElementById("hkiDetailA").textContent =
     fmt(noHki) + " pelaku";
 
+  /* PEMASARAN */
   document.getElementById("pasarA").textContent =
     pct(lokal, total).toFixed(1).replace(".", ",") + "%";
 
   document.getElementById("pasarDetailA").textContent =
     fmt(lokal) + " pelaku";
 
+  /* GRAFIK STATUS USAHA - EMERALD */
   document.getElementById("chartUsahaA").innerHTML =
-    barHTML(usaha, total);
+    barHTML(usaha, total, "var(--usaha)");
 
+  /* GRAFIK PENDAPATAN - AMBER */
   document.getElementById("chartPendapatanA").innerHTML =
-    barHTML(pendapatan, total);
+    barHTML(pendapatan, total, "var(--pendapatan)");
 
+  /* GRAFIK PEMASARAN - STEEL BLUE */
   document.getElementById("chartPasarA").innerHTML =
-    barHTML(pasar, total);
+    barHTML(pasar, total, "var(--pasar)");
 
+  /* DONUT HKI - LAVENDER */
   const hkiPercent = pct(noHki, total);
 
   document.getElementById("donutA").style.background =
-    `conic-gradient(var(--g) 0 ${hkiPercent}%, #d18a19 ${hkiPercent}% 100%)`;
+    `conic-gradient(
+      var(--hki) 0 ${hkiPercent}%,
+      var(--hki-light) ${hkiPercent}% 100%
+    )`;
 
+  /* LEGEND HKI */
   const hkiText = `
-    Belum memiliki: ${fmt(noHki)}
-    (${hkiPercent.toFixed(1).replace(".", ",")}%)
-    <br><br>
-    Memiliki: ${fmt(hki["Ya"] || 0)}
-    (${pct(hki["Ya"] || 0, total).toFixed(1).replace(".", ",")}%)
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+      <span style="
+        width:12px;
+        height:12px;
+        border-radius:3px;
+        background:var(--hki);
+        display:inline-block;
+        flex:none;
+      "></span>
+
+      <span>
+        Belum memiliki HKI:
+        <b>${fmt(noHki)}</b>
+        (${hkiPercent.toFixed(1).replace(".", ",")}%)
+      </span>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="
+        width:12px;
+        height:12px;
+        border-radius:3px;
+        background:var(--hki-light);
+        display:inline-block;
+        flex:none;
+      "></span>
+
+      <span>
+        Memiliki HKI:
+        <b>${fmt(hki["Ya"] || 0)}</b>
+        (${pct(hki["Ya"] || 0, total).toFixed(1).replace(".", ",")}%)
+      </span>
+    </div>
   `;
 
   document.getElementById("legendHkiA").innerHTML = hkiText;
 
+  /* TAMPILAN MOBILE KEBIJAKAN */
   document.getElementById("totalB").textContent = fmt(total);
 
   document.getElementById("usahaB").textContent =
@@ -946,20 +1047,23 @@ function fillDashboard(rows) {
     pct(noHki, total).toFixed(1).replace(".", ",") + "%";
 
   document.getElementById("chartPendapatanB").innerHTML =
-    barHTML(pendapatan, total);
+    barHTML(pendapatan, total, "var(--pendapatan)");
 
   document.getElementById("chartPasarB").innerHTML =
-    barHTML(pasar, total);
+    barHTML(pasar, total, "var(--pasar)");
 
   document.getElementById("legendHkiB").innerHTML = hkiText;
 
+  /* TAMPILAN MOBILE PENGOLAH DATA */
   document.getElementById("totalD").textContent = fmt(total);
+
   document.getElementById("legendHkiD").innerHTML = hkiText;
 
   document.getElementById("chartUsahaD").innerHTML =
-    barHTML(usaha, total);
+    barHTML(usaha, total, "var(--usaha)");
 }
 
+/* FILTER KEBIJAKAN */
 function applyPolicyFilter() {
   currentRows = allRows.filter(r =>
     (!filterUsahaA.value || r.status_usaha === filterUsahaA.value) &&
@@ -975,6 +1079,7 @@ function applyPolicyFilter() {
   );
 }
 
+/* RESET FILTER KEBIJAKAN */
 function resetPolicyFilter() {
   [
     "filterUsahaA",
@@ -991,6 +1096,7 @@ function resetPolicyFilter() {
   setStatus("Filter direset. Menampilkan seluruh data.");
 }
 
+/* TABEL PENGOLAH DATA */
 function renderTable() {
   const rows = allRows.filter(r =>
     (!filterUsahaC.value || r.status_usaha === filterUsahaC.value) &&
@@ -1023,6 +1129,7 @@ function renderTable() {
     .join("");
 }
 
+/* RESET PENGOLAH DATA */
 function resetProcessor() {
   searchC.value = "";
   dimensiC.value = "status_usaha";
@@ -1031,6 +1138,7 @@ function resetProcessor() {
   renderTable();
 }
 
+/* TABEL RINGKAS MOBILE */
 function renderMobileTable() {
   const field = dimensiD.value;
   const counts = countBy(allRows, field);
@@ -1046,6 +1154,7 @@ function renderMobileTable() {
       .join("<br><br>");
 }
 
+/* NAVIGASI TAMPILAN */
 function showView(id) {
   document.querySelectorAll("[data-view]").forEach(b => {
     b.classList.toggle("active", b.dataset.view === id);
@@ -1062,6 +1171,7 @@ document.querySelectorAll("[data-view]").forEach(b => {
   b.addEventListener("click", () => showView(b.dataset.view));
 });
 
+/* EVENT */
 document.getElementById("dimensiD")
   .addEventListener("change", renderMobileTable);
 
@@ -1071,6 +1181,7 @@ document.getElementById("dimensiC")
 document.getElementById("searchC")
   .addEventListener("input", renderTable);
 
+/* MEMUAT CSV */
 async function loadCSV() {
   setStatus("Sedang memuat data CSV...", false, true);
 
@@ -1094,13 +1205,16 @@ async function loadCSV() {
 
     currentRows = allRows;
 
+    /* FILTER DROPDOWN */
     setSelect("filterUsahaA", countBy(allRows, "status_usaha"));
     setSelect("filterHkiA", countBy(allRows, "kepemilikan_hki"));
     setSelect("filterPendapatanA", countBy(allRows, "pendapatan"));
     setSelect("filterPasarA", countBy(allRows, "lingkup_pemasaran"));
+
     setSelect("filterUsahaC", countBy(allRows, "status_usaha"));
     setSelect("filterHkiC", countBy(allRows, "kepemilikan_hki"));
 
+    /* TAMPILKAN DATA */
     fillDashboard(allRows);
     renderTable();
     renderMobileTable();
